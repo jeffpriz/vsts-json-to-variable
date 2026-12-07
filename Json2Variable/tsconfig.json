@@ -5,14 +5,14 @@
         /* --------------------------------------------------------------------------- */
 
         /* Specify ECMAScript target version: 'ES3' (default), 'ES5', 'ES2015', 'ES2016', 'ES2017', or 'ESNEXT'. */
-        "target": "ES5",
+        "target": "ES2020",
         "rootDir": "src/",
-        "outDir": "dist/",
+        "outDir": ".build/",
         /* Specify module code generation: 'commonjs', 'amd', 'system', 'umd' or 'es2015'. */
         "module": "commonjs",
 
         /* Specify library files to be included in the compilation:  */
-        "lib": ["es2015", "dom", "es2015.promise", "es2015.collection", "es2015.iterable"],        
+        "lib": ["es2020"],        
 
         /* Allow javascript files to be compiled but, it cannot be specified with option 'declaration' */
         "allowJs": false,
@@ -24,10 +24,10 @@
         // "jsx": "preserve",
 
         /* Generates corresponding '.d.ts' file. */
-        "declaration": true,
+        "declaration": false,
 
         /* Generates corresponding '.map' file. */
-        "sourceMap": true,
+        "sourceMap": false,
 
         /* Concatenate and emit output to single file. */
         // "outFile": "./",
@@ -45,10 +45,10 @@
         // "noEmit": true,
 
         /* Import emit helpers from 'tslib'. */
-        "importHelpers": true,
+        "importHelpers": false,
 
         /* Provide full support for iterables in 'for-of', spread, and destructuring when targeting 'ES5' or 'ES3'. */
-        "downlevelIteration": true,
+        "downlevelIteration": false,
 
         /* Transpile each file as a separate module (similar to 'ts.transpileModule'). */
         // "isolatedModules": true,
@@ -158,7 +158,9 @@
     "jspm_packages",
     "tmp",
     "temp",
-    "dist"
+    "dist",
+    ".build",
+    "scripts"
   ],
   "compileOnSave": true,
   "atom": {

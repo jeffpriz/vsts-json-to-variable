@@ -1,5 +1,5 @@
 import * as path from 'path';
-import * as gfs from 'graceful-fs';
+import * as gfs from 'fs';
 import * as tl from 'azure-pipelines-task-lib';
 
 export async function OpenFile(filename:string):Promise<string>
@@ -25,10 +25,10 @@ export async function OpenFile(filename:string):Promise<string>
 export async function WriteFile(filename:string, fileData:object):Promise<any>
 {
     var completeSuccess:boolean = false;
-    var filecontent:string = "";
+    var filecontent:string = JSON.stringify(fileData);
      return new Promise<boolean>(async (resolve, reject) => {
         try {
-             filecontent =  gfs.writeFileSync(filename,fileData);
+             gfs.writeFileSync(filename,filecontent);
              completeSuccess=true;
              tl.debug("File content is: ");
              tl.debug(filecontent);

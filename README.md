@@ -49,6 +49,16 @@ The initial prefix of the Variable names.  This lets you specify the root prefix
 ## Source
 [GitHub](https://github.com/jeffpriz/vsts-json-to-variable)
 
+## Building
+From `Json2Variable/` (Node 20.19+):
+
+- `npm install`
+- `npm test` - compiles to `.build/` and runs the mocha tests
+- `npm run build` - type checks with `tsc` and bundles the task into a single `dist/json2variable.js` with esbuild
+- `npm run package-extension` - bundles, stages only `task.json`, `icon.png` and the bundle into `_package/`, and creates the `.vsix` there
+
+`dist/`, `_package/` and `*.vsix` are build output and are not committed.
+
 ## Issues
 [File an issue](https://github.com/jeffpriz/vsts-json-to-variable/issues)
 
