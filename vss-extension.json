@@ -2,7 +2,7 @@
     "manifestVersion": 1,
     "id": "json2variable",
     "name": "Json to Variable",
-    "version": "1.0.36",
+    "version": "2.0.0",
     
     "publisher": "OneLuckiDev",
     "targets": [
