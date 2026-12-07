@@ -51,6 +51,10 @@
         }
     ],
     "execution": {
+      "Node": {
+        "target": "./dist/json2variable.js",
+        "argumentFormat": ""
+      },
       "Node16": {
         "target": "./dist/json2variable.js",
         "argumentFormat": ""
