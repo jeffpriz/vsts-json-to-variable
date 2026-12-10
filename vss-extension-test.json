@@ -19,7 +19,8 @@
     ],
     "files": [
         {
-            "path": "Json2Variable"
+            "path": "_package/Json2Variable",
+            "packagePath": "Json2Variable"
         },
         {
             "path": "images/variable_icon_small.png",
