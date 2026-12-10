@@ -59,6 +59,16 @@ From `Json2Variable/` (Node 20.19+):
 
 `dist/`, `_package/` and `*.vsix` are build output and are not committed.
 
+## Release notes
+### 2.0.1
+- Added the `Node24` execution handler. Agents use Node.js 24 when it is available (agent 4.265.1 or later) and fall back to `Node20_1`/`Node16` on older agents, so the task no longer depends on an end-of-life Node.js runner.
+- Updated build dependencies (`@types/node` 24).
+
+### 2.0.0
+- The task is now bundled into a single file, which reduces the package from about 11 MB to under 200 KB.
+- Updated `azure-pipelines-task-lib` to 5.x and other dependencies.
+- Removed the Node 6 handler. Use 1.x if you still need it.
+
 ## Issues
 [File an issue](https://github.com/jeffpriz/vsts-json-to-variable/issues)
 
