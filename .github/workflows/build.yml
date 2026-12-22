@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        node: [24]
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 24]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
