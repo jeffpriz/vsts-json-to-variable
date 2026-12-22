@@ -2,7 +2,7 @@
     "manifestVersion": 1,
     "id": "json2variable",
     "name": "Json to Variable",
-    "version": "1.0.36",
+    "version": "2.0.1",
     
     "publisher": "OneLuckiDev",
     "targets": [
@@ -19,7 +19,8 @@
     ],
     "files": [
         {
-            "path": "Json2Variable"
+            "path": "_package/Json2Variable",
+            "packagePath": "Json2Variable"
         },
         {
             "path": "images/variable_icon_small.png",

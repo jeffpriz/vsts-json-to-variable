@@ -1,0 +1,64 @@
+name: Build and test
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 24]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: Json2Variable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Smoke test bundle
+        shell: bash
+        run: |
+          echo '{"a":{"b":1},"c":"x"}' > "$RUNNER_TEMP/t.json"
+          INPUT_JSONFILE="$RUNNER_TEMP/t.json" INPUT_SHOULDPREFIXVARIABLES=true INPUT_VARIABLEPREFIX=json node dist/json2variable.js | tee out.txt
+          grep -q "task.setvariable variable=json.a.b" out.txt
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: Json2Variable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: npm run stage
+      - name: Package extensions
+        run: |
+          npx --no-install tfx extension create --manifest-globs vss-extension.json --root .. --output-path ../_package/live.vsix
+          npx --no-install tfx extension create --manifest-globs vss-extension-test.json --root .. --output-path ../_package/test.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-vsix
+          path: _package/live.vsix
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-vsix
+          path: _package/test.vsix
+          if-no-files-found: error

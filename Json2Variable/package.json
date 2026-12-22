@@ -4,12 +4,14 @@
   "description": "This TFS & VSTS Release task can be used to create build variables from a JSON file ",
   "main": "dist/json2variable.js",
   "scripts": {
-    "build": "tsc.cmd",
-    "tsc": "tsc -project tsconfig.json",
-    "compile": "npm install && npm build",
-    "test": "mocha",
-    "testProcessJSON": "mocha dist/test/processJsonTest.js",
-    "package-extension": "tfx extension create --manifest-globs vss-extension.json"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "bundle": "esbuild src/json2variable.ts --bundle --platform=node --target=node16 --minify --legal-comments=none --outfile=dist/json2variable.js",
+    "build": "npm run typecheck && npm run bundle",
+    "pretest": "tsc -p tsconfig.json --noEmit false",
+    "test": "mocha .build/test/*.js",
+    "testProcessJSON": "npm run pretest && mocha .build/test/processJsonTest.js",
+    "stage": "node scripts/stage.js",
+    "package-extension": "npm run build && npm run stage && tfx extension create --manifest-globs vss-extension.json --root .. --output-path ../_package"
   },
   "keywords": [
     "Azure Pipeline",
@@ -22,21 +24,20 @@
     "url": "https://github.com/jeffpriz/vsts-json-to-variable"
   },
   "devDependencies": {
-    "typescript": "5.1.6",
-    "@types/node": "^20.3.1",
-    "mocha": "11.0.1",
-    "@types/mocha": "10.0.10",
-    "chai": "5.1.2",
-    "@types/chai": "5.0.1"
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.0",
+    "azure-pipelines-task-lib": "^5.283.3",
+    "chai": "^6.3.0",
+    "esbuild": "^0.28.2",
+    "mocha": "^12.0.3",
+    "tfx-cli": "^0.24.2",
+    "typescript": "~5.9.3"
   },
   "files": [
-    "dist/",
-    "src/",
-    "config/"
+    "dist/"
   ],
-  "dependencies": {
-    "azure-pipelines-task-lib": "4.17.3",    
-    "tslib": "2.8.1",
-    "graceful-fs": "^4.2.11"
+  "engines": {
+    "node": ">=20.19.0"
   }
 }
