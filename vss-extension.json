@@ -2,7 +2,7 @@
     "manifestVersion": 1,
     "id": "json2variable",
     "name": "Json to Variable",
-    "version": "2.0.1",
+    "version": "2.0.2",
     
     "publisher": "OneLuckiDev",
     "targets": [
@@ -55,11 +55,25 @@
     "content": {
         "details": {
             "path": "README.md"
+        },
+        "license": {
+            "path": "LICENSE"
         }
     },
     "repository": {
         "type": "git",
         "uri": "https://github.com/jeffpriz/vsts-json-to-variable"
+    },
+    "links": {
+        "privacy": {
+            "uri": "https://github.com/jeffpriz/vsts-json-to-variable/blob/master/PRIVACY.md"
+        },
+        "repository": {
+            "uri": "https://github.com/jeffpriz/vsts-json-to-variable"
+        },
+        "support": {
+            "uri": "https://github.com/jeffpriz/vsts-json-to-variable/issues"
+        }
     },
     "public": true
 }
