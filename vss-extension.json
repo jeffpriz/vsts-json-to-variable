@@ -55,6 +55,9 @@
     "content": {
         "details": {
             "path": "README.md"
+        },
+        "license": {
+            "path": "LICENSE"
         }
     },
     "repository": {
@@ -63,7 +66,7 @@
     },
     "links": {
         "privacy": {
-            "uri": "https://github.com/jeffpriz/vsts-json-to-variable#privacy-policy"
+            "uri": "https://github.com/jeffpriz/vsts-json-to-variable/blob/master/PRIVACY.md"
         },
         "repository": {
             "uri": "https://github.com/jeffpriz/vsts-json-to-variable"
