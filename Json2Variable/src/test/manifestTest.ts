@@ -9,7 +9,7 @@ describe('marketplace manifest', function() {
     const repository = 'https://github.com/jeffpriz/vsts-json-to-variable';
 
     it('links to the privacy policy, repository, and support', function() {
-        assert.strictEqual(manifest.links.privacy.uri, `${repository}/blob/master/PRIVACY.md`);
+        assert.strictEqual(manifest.links.privacypolicy.uri, `${repository}/blob/master/PRIVACY.md`);
         assert.strictEqual(manifest.links.repository.uri, repository);
         assert.strictEqual(manifest.links.support.uri, `${repository}/issues`);
         assert.match(fs.readFileSync(path.join(root, 'PRIVACY.md'), 'utf8'), /^# Privacy Policy$/m);
