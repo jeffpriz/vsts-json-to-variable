@@ -60,6 +60,9 @@ From `Json2Variable/` (Node 20.19+):
 `dist/`, `_package/` and `*.vsix` are build output and are not committed.
 
 ## Release notes
+### 2.0.2
+- Added marketplace privacy, repository, and support links.
+
 ### 2.0.1
 - Added the `Node24` execution handler. Agents use Node.js 24 when it is available (agent 4.265.1 or later) and fall back to `Node20_1`/`Node16` on older agents, so the task no longer depends on an end-of-life Node.js runner.
 - Updated build dependencies (`@types/node` 24).
@@ -71,6 +74,14 @@ From `Json2Variable/` (Node 20.19+):
 
 ## Issues
 [File an issue](https://github.com/jeffpriz/vsts-json-to-variable/issues)
+
+## Privacy Policy
+
+The JSON to Variable task reads the JSON file you specify on the pipeline agent and creates pipeline variables from its contents for use by later tasks. The task does not send the file contents to the extension publisher or implement telemetry.
+
+The task does not mark the generated variables as secret. File contents and variable values may also appear in pipeline debug logs. Do not use the task to process secrets or other sensitive data.
+
+Your Azure DevOps organization and agent administrators control access to and retention of pipeline data and logs. Azure DevOps and other pipeline tasks may process this data under their own policies. For questions about this extension, [open an issue](https://github.com/jeffpriz/vsts-json-to-variable/issues); do not include sensitive data.
 
 ## Credits
 [Jeff Przylucki](http://www.oneluckidev.com)
